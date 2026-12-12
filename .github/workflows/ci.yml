@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: No install scripts, no dependencies
+        run: |
+          node -e '
+            const p = require("./package.json");
+            const bad = ["preinstall","install","postinstall","prepare"].filter(s => p.scripts && p.scripts[s]);
+            if (bad.length) { console.error("install script found: " + bad.join(", ")); process.exit(1); }
+            const deps = Object.keys(p.dependencies || {}).length + Object.keys(p.devDependencies || {}).length;
+            if (deps) { console.error(deps + " dependencies — scry must stay dependency-free"); process.exit(1); }
+            console.log("package clean");
+          '
+
+      - name: Self-test
+        run: npm test
+
+      - name: Register validator
+        run: |
+          printf '%s\n' \
+            'id,claim,status,source,quote,date,independence,boundary,settles' \
+            'C-001,x,confirmed,S,quote,2025-01,1,,' > /tmp/ok.csv
+          python3 scripts/new_evidence_register.py --check /tmp/ok.csv
+          # and it must FAIL on a bad register, or the gate is decorative
+          printf '%s\n' \
+            'id,claim,status,source,quote,date,independence,boundary,settles' \
+            'C-001,x,probably true,S,quote,2025-01,1,,' > /tmp/bad.csv
+          if python3 scripts/new_evidence_register.py --check /tmp/bad.csv; then
+            echo "validator accepted an invalid status — the gate is broken"; exit 1
+          fi
+          echo "validator rejects invalid statuses, as intended"
+
+      - name: SKILL.md fits the spec budget
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          t = open("SKILL.md").read()
+          m = re.match(r"^---\n(.*?)\n---\n", t, re.S)
+          assert m, "no frontmatter"
+          body = t[m.end():]
+          lines = body.count("\n") + 1
+          tokens = int(len(body.split()) * 1.35)
+          print(f"body: {lines} lines, ~{tokens} tokens")
+          assert lines < 500, f"{lines} lines exceeds the 500 recommendation"
+          assert tokens < 5000, f"~{tokens} tokens exceeds the 5000 recommendation"
+          PY
+
+      - name: npm pack contents
+        run: npm pack --dry-run 2>&1 | tail -20

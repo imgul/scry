@@ -10,19 +10,24 @@ Every claim gets a status. No claim reaches you without one.
 
 <br>
 
-[![licence](https://img.shields.io/badge/licence-MIT-6E7784?style=flat-square&labelColor=0B0D10)](LICENSE)
-[![agent skills](https://img.shields.io/badge/agent%20skills-spec%20compliant-6E7784?style=flat-square&labelColor=0B0D10)](#install)
-[![dependencies](https://img.shields.io/badge/dependencies-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
-[![network calls](https://img.shields.io/badge/network%20calls-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
+[![npm](https://img.shields.io/npm/v/scry-skill?style=flat-square&labelColor=0B0D10&color=6E7784)](https://www.npmjs.com/package/scry-skill)
+[![downloads](https://img.shields.io/npm/dm/scry-skill?style=flat-square&labelColor=0B0D10&color=6E7784)](https://www.npmjs.com/package/scry-skill)
+[![licence](https://img.shields.io/npm/l/scry-skill?style=flat-square&labelColor=0B0D10&color=6E7784)](LICENSE)
+[![node](https://img.shields.io/node/v/scry-skill?style=flat-square&labelColor=0B0D10&color=6E7784)](https://nodejs.org)
+[![dependencies](https://img.shields.io/badge/dependencies-0-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
+[![install scripts](https://img.shields.io/badge/install%20scripts-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
+[![CI](https://img.shields.io/github/actions/workflow/status/imgul/scry/ci.yml?style=flat-square&labelColor=0B0D10&color=6E7784&label=ci)](https://github.com/imgul/scry/actions)
+[![stars](https://img.shields.io/github/stars/imgul/scry?style=flat-square&labelColor=0B0D10&color=6E7784)](https://github.com/imgul/scry/stargazers)
 [![eval](https://img.shields.io/badge/eval-written%20%C2%B7%20unrun-C98A5F?style=flat-square&labelColor=0B0D10)](#honest-limitations)
 
 <br>
 
 ```bash
-npx skills add imgul/scry
+npx scry-skill          # npm — installs a clean folder, no repo bulk
+npx skills add imgul/scry   # the skills CLI — copies the whole repo
 ```
 
-<sub>Claude Code · Codex · Cursor · Gemini CLI · OpenCode · anything on the Agent Skills spec</sub>
+<sub>Claude Code · Codex · Cursor · Gemini CLI · OpenCode · Zed · anything on the Agent Skills spec</sub>
 
 </div>
 
@@ -64,13 +69,13 @@ There is no eighth. A claim with no status is not finished.
 
 | | Status | Means | The sentence it licenses |
 |---|---|---|---|
-| <img src="https://img.shields.io/badge/-80BE8A?style=flat-square" width="10"> | `confirmed` | The source states it, quoted and dated | "X is Y." |
-| <img src="https://img.shields.io/badge/-DAB26C?style=flat-square" width="10"> | `corrected` | The claim was wrong; the source says otherwise | "X is Y, not Z." |
-| <img src="https://img.shields.io/badge/-DAB26C?style=flat-square" width="10"> | `limited` | True inside a stated boundary | "X is Y for A, under B." |
-| <img src="https://img.shields.io/badge/-A892CD?style=flat-square" width="10"> | `conflicted` | Credible sources disagree | "A reports X, B reports Y." |
-| <img src="https://img.shields.io/badge/-80A2D2?style=flat-square" width="10"> | `inference` | Reasoning over verified claims, labelled | "It follows that…" |
-| <img src="https://img.shields.io/badge/-6E7784?style=flat-square" width="10"> | `not verified` | Could not be checked to standard | "Not verified. To settle: …" |
-| <img src="https://img.shields.io/badge/-DC6E6E?style=flat-square" width="10"> | `rejected` | Checked, and false | "Rejected: …" |
+| 🟢 | `confirmed` | The source states it, quoted and dated | "X is Y." |
+| 🟠 | `corrected` | The claim was wrong; the source says otherwise | "X is Y, not Z." |
+| 🟡 | `limited` | True inside a stated boundary | "X is Y for A, under B." |
+| 🟣 | `conflicted` | Credible sources disagree | "A reports X, B reports Y." |
+| 🔵 | `inference` | Reasoning over verified claims, labelled | "It follows that…" |
+| ⚪ | `not verified` | Could not be checked to standard | "Not verified. To settle: …" |
+| 🔴 | `rejected` | Checked, and false | "Rejected: …" |
 
 ---
 
@@ -180,8 +185,27 @@ Read this before installing. It is the most useful section in the file.
 
 ## Install
 
+**Two routes.** They differ in what lands on disk.
+
+| Route | Command | What it installs |
+|---|---|---|
+| **npm** | `npx scry-skill` | `SKILL.md`, `LICENSE`, `references/`, `scripts/`, `eval/` — nothing else |
+| skills CLI | `npx skills add imgul/scry` | The whole repo, including `assets/` (~250 KB you will never load) and `.github/` |
+
+Both work. The npm route is leaner; the skills CLI route is the ecosystem default.
+If you use the skills CLI and want the lean folder, `npx scry-skill` after it.
+
 ```bash
-# all agents
+# npm — detects your agents, installs a clean folder
+npx scry-skill
+npx scry-skill --list          # show what would go where, install nothing
+npx scry-skill -a cursor -y    # target one, no prompts
+npx scry-skill -g              # install to ~ instead of this project
+npx scry-skill --uninstall     # remove it
+```
+
+```bash
+# the skills CLI
 npx skills add imgul/scry
 
 # one agent
@@ -230,6 +254,7 @@ scripts/
 assets/                               banner, terminal panels, the two-register diagram
 eval/                                 30 items, rubric, scorer — no results yet
 docs/                                 publishing guide, repo setup, lane-2 hooks
+.github/workflows/ci.yml              runs npm test on every push
 ```
 
 <details>
