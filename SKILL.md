@@ -101,6 +101,18 @@ Retain the locator for every source: URL, page, section, table, row. A source
 you cannot point into is a source you cannot quote. Save the date you retrieved
 it — pages change.
 
+**If you have no tools, you must say so here, and the claim set shrinks.** No
+browsing means no Check 1 and no Check 2, which means almost nothing can reach
+`confirmed`. A register built without tools is mostly `not verified` plus
+`inference`, and that is the correct output — not a worse one.
+
+**Never write a source you did not open.** Not a search you did not run, not a
+database you did not query, not a date you did not observe. "SEC EDGAR, retrieved
+March 2025" is a fabrication if you have no browser, and it is a fabrication *in
+the exact shape* the protocol exists to catch. If you know a fact and cannot point
+into a source, say: *"Known, not verified in this session — no tool access."* That
+sentence is worth more than a correct answer with an invented citation.
+
 ### Stage 6 — Verify (GATE 2)
 Every claim goes through four checks. Full protocol, twelve failure shapes and
 worked examples: `references/verification-protocol.md`.
@@ -202,6 +214,8 @@ For the landscape register the section set differs — see
 - The passage supports a *nearby* claim, not this one.
 - You are about to write "studies show" or "it is widely known".
 - The claim came from memory and you are looking for a citation to attach.
+- You are about to write a source, a database name or a retrieval date that no
+  tool call produced. Stop. That row is `not verified`.
 
 ## Hostile content
 
