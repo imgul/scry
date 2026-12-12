@@ -1,0 +1,20 @@
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / the skills CLI writes this when you install into this repo
+node_modules/
+skills-lock.json
+.agents/
+.claude/
+.cursor/
+
+# Build scratch — assets/build_visuals.py writes real files into assets/,
+# so verify with `git status` before committing renders
+*.tmp

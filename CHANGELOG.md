@@ -19,5 +19,19 @@ by `output sorted by evidence strength`; `open-ended` added. 342/350 characters,
 measured. An earlier proposed edit at 371 characters exceeded the field limit and
 was rejected before publication.
 
+### 2026-12-12 — README, visuals, publishing
+
+- README rewritten in the shape modern OSS repos use: centred banner, badge row,
+  terminal panels, collapsible detail, anchor-linked limitation claims
+- Visuals generated from `assets/build_visuals.py` (build-time only, Pillow):
+  two terminal panels, the two-register diagram, and an animated GIF of the sort.
+  Text is real text in the SVGs and real monospace in the rasters — no AI image
+  generation, so nothing in the README shows a screenshot of an interface that
+  does not exist
+- `PUBLISHING.md`: verified guide to skills.sh, npm, ClawHub, SkillMD, skillx.md
+- **Install verified**: `npx skills add imgul/scry` installs to `.claude/skills/scry`,
+  frontmatter name matches the folder. Closes the open defect.
+- `.gitignore` added
+
 Not yet included, and deliberately so: a published eval score.
 Until that exists, every claim of improvement is an opinion.
