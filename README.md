@@ -229,6 +229,7 @@ scripts/
   └── new_evidence_register.py        dependency-free register scaffold + validator
 assets/                               banner, terminal panels, the two-register diagram
 eval/                                 30 items, rubric, scorer — no results yet
+docs/                                 publishing guide, repo setup, lane-2 hooks
 ```
 
 <details>
@@ -279,7 +280,7 @@ Star counts are not a contribution and are not accepted.
 <div align="center">
 <sub>
 
-**[SKILL.md](SKILL.md)** · **[verification protocol](references/verification-protocol.md)** · **[evidence base](references/evidence-base.md)** · **[eval](eval/README.md)** · **[publishing](PUBLISHING.md)** · **[changelog](CHANGELOG.md)**
+**[SKILL.md](SKILL.md)** · **[verification protocol](references/verification-protocol.md)** · **[evidence base](references/evidence-base.md)** · **[eval](eval/README.md)** · **[publishing](docs/publishing.md)** · **[changelog](CHANGELOG.md)**
 
 MIT · no dependencies · no network calls · no claims without a status
 

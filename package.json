@@ -1,0 +1,48 @@
+{
+  "name": "scry-skill",
+  "version": "0.1.0",
+  "description": "Claim-level source verification and open-ended deep research for AI agents. Every claim gets a status — confirmed, corrected, limited, conflicted, inference, not verified or rejected — with a source, a quoted span and a date. Installs the scry Agent Skill into Claude Code, Codex, Cursor, Gemini CLI, OpenCode and anything else on the Agent Skills spec.",
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "source-verification",
+    "deep-research",
+    "fact-checking",
+    "citations",
+    "rag",
+    "faithfulness"
+  ],
+  "license": "MIT",
+  "author": "imgul",
+  "homepage": "https://github.com/imgul/scry",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imgul/scry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/imgul/scry/issues"
+  },
+  "bin": {
+    "scry-skill": "scripts/cli.js"
+  },
+  "files": [
+    "SKILL.md",
+    "LICENSE",
+    "references/",
+    "scripts/",
+    "eval/README.md",
+    "eval/RUBRIC.md",
+    "eval/items.json",
+    "eval/score.py"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/selftest.js"
+  }
+}
