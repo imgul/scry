@@ -28,7 +28,7 @@ was rejected before publication.
   Text is real text in the SVGs and real monospace in the rasters — no AI image
   generation, so nothing in the README shows a screenshot of an interface that
   does not exist
-- `PUBLISHING.md`: verified guide to skills.sh, npm, ClawHub, SkillMD, skillx.md
+- `docs/publishing.md`: verified guide to skills.sh, npm, ClawHub, SkillMD, skillx.md
 - **Install verified**: `npx skills add imgul/scry` installs to `.claude/skills/scry`,
   frontmatter name matches the folder. Closes the open defect.
 - `.gitignore` added

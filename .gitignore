@@ -18,3 +18,6 @@ skills-lock.json
 # Build scratch — assets/build_visuals.py writes real files into assets/,
 # so verify with `git status` before committing renders
 *.tmp
+
+# npm pack output
+*.tgz

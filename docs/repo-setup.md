@@ -170,7 +170,7 @@ $ npx skills add imgul/scry -a claude-code -y
 | CLI version requirement | Node **22.20+** |
 
 **No restructure needed.** The root layout stays, as decided. Full commands and
-publishing notes are in `PUBLISHING.md`.
+publishing notes are in `docs/publishing.md`.
 
 ## 6. What must not go in the README until it is true
 

@@ -57,7 +57,7 @@ Then, on the installed copy:
 | `references/` copied | all six files |
 | `skills-lock.json` written | yes, v2 format, pinned to commit `4ca5258` |
 
-**This closes the open defect in `GITHUB-SETUP.md` §5.** A root `SKILL.md` resolves
+**This closes the open defect in `docs/repo-setup.md` §5.** A root `SKILL.md` resolves
 correctly — the CLI derives the folder name from the frontmatter `name`, not from
 the repo. No `skills/scry/` restructure is needed. The concern was reasonable and
 the test settled it.
@@ -235,7 +235,7 @@ SkillsMP and similar pull `SKILL.md` files straight from public GitHub repos, on
 record per file. Skills published to skills.sh or ClawHub commonly appear there via
 their source repositories. **No submission, no action.** Some directories index
 repos carrying an `agent-skills` topic — that is a reason to set topics
-(`GITHUB-SETUP.md` §1).
+(`docs/repo-setup.md` §1).
 
 Treat these as passive. Never pay to be listed in one.
 
