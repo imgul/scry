@@ -1,0 +1,65 @@
+name: Industry adapter
+description: A field Scry should cover, with its primary corpora and signature failure.
+title: "[adapter] "
+labels: ["industry-adapter"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scry ships fifteen industry adapters. An adapter is not a description of a
+        field — it is a claim about *where the evidence in that field actually lives*
+        and *how the field characteristically produces claims that pass a citation
+        check and fail a reading check*.
+
+        The signature failure is the hard part. If you cannot name one, the adapter
+        is not ready.
+
+  - type: input
+    id: field
+    attributes:
+      label: The field
+      placeholder: e.g. maritime shipping, insurance underwriting, mining
+    validations:
+      required: true
+
+  - type: textarea
+    id: corpora
+    attributes:
+      label: Primary corpora
+      description: Where the fact originates in this field. Be specific — named registers, filings, datasets.
+    validations:
+      required: true
+
+  - type: textarea
+    id: authorities
+    attributes:
+      label: Authorities
+      description: Who is authoritative for this field specifically, and in what order?
+    validations:
+      required: true
+
+  - type: textarea
+    id: failure
+    attributes:
+      label: Signature failure mode
+      description: |
+        The field's characteristic way of producing a claim that resolves and does not support.
+        Not "people are sloppy" — the specific mechanism.
+    validations:
+      required: true
+
+  - type: textarea
+    id: check
+    attributes:
+      label: Required check
+      description: The one check that catches the signature failure. It must be non-optional and specific.
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: A real example
+      description: Optional, but a documented instance is worth more than a description.
+    validations:
+      required: false

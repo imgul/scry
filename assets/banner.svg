@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="scry — Your agent's claims, with receipts.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C0E12"/>
+      <stop offset="100%" stop-color="#08090B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.42" r="0.55">
+      <stop offset="0%" stop-color="#3B4A63" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3B4A63" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.028" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <text x="96" y="118" fill="#5A6472" font-size="17" letter-spacing="3.4" font-weight="500">CLAIM-LEVEL SOURCE VERIFICATION · OPEN-ENDED DEEP RESEARCH</text>
+
+    <text x="90" y="300" fill="#F4F6F8" font-size="140" font-weight="600" letter-spacing="2">scry</text>
+
+    <text x="96" y="368" fill="#9AA4B2" font-size="34" font-weight="400">Your agent's claims, with receipts.</text>
+
+    <g font-size="15" font-weight="500" letter-spacing="0.2">
+      <rect x="96" y="440" width="106" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="110" y="465" fill="#8A929C">confirmed</text>
+      <rect x="210" y="440" width="106" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="224" y="465" fill="#8A929C">corrected</text>
+      <rect x="324" y="440" width="89" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="338" y="465" fill="#8A929C">limited</text>
+      <rect x="421" y="440" width="114" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="435" y="465" fill="#8A929C">conflicted</text>
+      <rect x="543" y="440" width="106" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="557" y="465" fill="#8A929C">inference</text>
+      <rect x="657" y="440" width="130" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="671" y="465" fill="#8A929C">not verified</text>
+      <rect x="795" y="440" width="98" height="38" rx="5" fill="none" stroke="#2C333D"/>
+      <text x="809" y="465" fill="#8A929C">rejected</text>
+    </g>
+
+    <line x1="96" y1="536" x2="1184" y2="536" stroke="#1B2027" stroke-width="1"/>
+
+    <text x="96" y="576" fill="#4E5764" font-size="16" letter-spacing="0.4">github.com/imgul/scry</text>
+    <text x="1184" y="576" fill="#4E5764" font-size="16" text-anchor="end" letter-spacing="0.4">MIT · no dependencies · no network calls</text>
+  </g>
+</svg>
