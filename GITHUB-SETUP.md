@@ -133,7 +133,7 @@ the name was chosen, which is why the sharpening family is closed.
 - [ ] Set topics (§1)
 - [ ] Set homepage
 - [ ] **Test `npx skills add imgul/scry` against the real repo** — see §5
-- [ ] Publish the eval score in the README (§6)
+- [ ] Publish the eval score in the README (§6) — eval written, **unrun**
 - [ ] Tag `v0.1.0`
 
 ---

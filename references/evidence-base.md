@@ -47,6 +47,11 @@ belief is the thing at stake.
 make fewer incorrect decisions than readers of unstatused output? Not run. Until
 it is, R1 is a hypothesis with a good argument and no evidence.
 
+**Partially instrumented as of 2026-12-12.** `eval/` now holds a 30-item test set,
+a rubric and a scorer. That measures whether claims *carry* statuses and whether
+they are correct — it does **not** measure whether statuses help a *reader decide*,
+which is R1's actual claim. The instrument exists; the experiment does not.
+
 ### R2 — Binary support, not a graded score
 
 **Status: SOURCED.** FActScore ("Fine-grained Atomic Evaluation of Factual

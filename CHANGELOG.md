@@ -33,5 +33,19 @@ was rejected before publication.
   frontmatter name matches the folder. Closes the open defect.
 - `.gitignore` added
 
-Not yet included, and deliberately so: a published eval score.
+### 2026-12-12 — the eval
+
+- `eval/items.json`: 30 items. 10 answerable with decoys drawn from the *same*
+  source as the gold answer, 10 should-abstain stratified to AbstentionBench's
+  reasons, 10 adversarial with eight real and four constructed traps, each labelled
+- `eval/RUBRIC.md`: per-claim scoring, four-way abstention rubric where a hedged
+  assertion scores 0 — same as a confident invention — and metrics reported in
+  pairs, never averaged
+- `eval/score.py`: stdlib-only scorer emitting Wilson intervals. No code path
+  prints a bare point estimate
+- Three arms: baseline, **prompt-only**, Scry. The prompt-only arm is what decides
+  whether the skill beats "please be careful"
+- Every gold answer drawn from a source verified in this project's own research
+
+**Runs executed: 0. No score exists.** Not yet included, and deliberately so.
 Until that exists, every claim of improvement is an opinion.
