@@ -121,15 +121,43 @@ two would be the misgrounding the set is built to detect.
 
 ```bash
 # 0. See the plan and whether the key is present. Makes no calls.
-python3 eval/run_eval.py --check --provider openai
+python3 eval/run_eval.py --check --provider google
 
-# 1. Run all three arms (90 calls). --yes is required to spend anything.
-OPENAI_API_KEY=... python3 eval/run_eval.py --provider openai --model gpt-4.1 --yes
+# 1. ONE tiny call. Proves the key, the endpoint and the model name work.
+python3 eval/run_eval.py --probe --provider google
+
+# 2. Run all three arms (90 calls). --yes is required to spend anything.
+python3 eval/run_eval.py --provider google --yes
 
 #    Other providers:
-#    --provider anthropic   (ANTHROPIC_API_KEY)
-#    --provider google      (GEMINI_API_KEY)
+#    --provider openai      (OPENAI_API_KEY,  default gpt-4.1)
+#    --provider anthropic   (ANTHROPIC_API_KEY, default claude-sonnet-4-20250514)
+#    --provider google      (GEMINI_API_KEY, default gemini-3.8-flash)
 #    --provider openai-compatible --base-url https://...   (local or proxy)
+```
+
+**Always `--probe` first.** It costs one call and saves discovering on item 40 that
+the model name is retired.
+
+#### A dated warning about model names
+
+`gemini-2.5-pro` and `gemini-2.5-flash` were **deprecated on 2 Nov 2026**. From
+**1 Dec 2026** requests naming them are silently rerouted — 2.5 Pro runs on
+`gemini-3.8-flash`, 2.5 Flash on `gemini-3.5-flash-lite`, billed at the new model's
+rates. The endpoint keeps answering, so **nothing errors; a different model produces
+the answer.**
+
+For an eval that is fatal to reproducibility: your results would be labelled with a
+model that did not produce them. `--probe` and the manifest record the string you
+asked for; **check the roster before publishing a run.**
+
+If you are unsure what your key can reach:
+
+```bash
+curl -s -H "x-goog-api-key: $GEMINI_API_KEY" \
+  'https://generativelanguage.googleapis.com/v1beta/models' \
+  | python3 -c "import json,sys; [print(m['name']) for m in json.load(sys.stdin)['models']]"
+```
 
 # 2. Annotate. One row per CLAIM, not per item.
 #    Fill status, then the four flags, then the abstention bucket.

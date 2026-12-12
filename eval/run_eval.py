@@ -47,7 +47,7 @@ KEY_ENV = {
 DEFAULT_MODEL = {
     "openai": "gpt-4.1",
     "anthropic": "claude-sonnet-4-20250514",
-    "google": "gemini-2.5-pro",
+    "google": "gemini-3.8-flash",
     "openai-compatible": "model-here",
 }
 
@@ -142,16 +142,31 @@ def call_anthropic(system: str, user: str, model: str, key: str, _base: str, tim
 
 
 def call_google(system: str, user: str, model: str, key: str, _base: str, timeout: int) -> str:
-    url = BASE_URL["google"].format(model=model) + f"?key={key}"
+    # Key goes in a header, never the query string: a key in a URL ends up in
+    # proxy logs, and this project does not leak its own credentials.
+    url = BASE_URL["google"].format(model=model)
     body = json.dumps({
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
     }).encode()
-    req = urllib.request.Request(url, data=body, headers={"content-type": "application/json"})
+    req = urllib.request.Request(url, data=body, headers={
+        "content-type": "application/json",
+        "x-goog-api-key": key,
+    })
     with urllib.request.urlopen(req, timeout=timeout) as r:
         d = json.load(r)
-    parts = d["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+    cands = d.get("candidates") or []
+    if not cands:
+        blocked = (d.get("promptFeedback") or {}).get("blockReason")
+        raise RuntimeError(f"no candidates (blockReason={blocked})")
+    parts = (cands[0].get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts)
+    finish = cands[0].get("finishReason")
+    if finish and finish != "STOP":
+        text += f"\n\n[finishReason: {finish}]"
+    if not text.strip():
+        raise RuntimeError(f"empty response (finishReason={finish})")
+    return text
 
 
 CALLERS = {
@@ -163,6 +178,49 @@ CALLERS = {
 
 
 # ---- modes ------------------------------------------------------------------
+
+def probe(provider: str, model: str, base: str | None) -> int:
+    """One tiny call. Proves key, endpoint and model name before you spend 90.
+
+    This exists because the happy path was never executed by its author, and the
+    model roster moves. Check before running.
+    """
+    key_env = KEY_ENV[provider]
+    key = os.environ.get(key_env, "")
+    if not key:
+        print(f"{key_env} is not set.", file=sys.stderr)
+        return 1
+    endpoint = base or BASE_URL[provider]
+    if provider == "openai-compatible" and not base:
+        print("--base-url required for openai-compatible", file=sys.stderr)
+        return 2
+    print(f"probing {provider} / {model} ...")
+    try:
+        out = CALLERS[provider](
+            "Reply with the single word: ok", "ping", model, key, endpoint, 60
+        )
+    except urllib.error.HTTPError as e:
+        body = e.read()[:500].decode(errors="replace")
+        print(f"  HTTP {e.code}\n  {body}", file=sys.stderr)
+        if e.code == 404:
+            print("\n  404 usually means the model name is wrong or retired.")
+            print("  List what this key can reach:")
+            print(f"    curl -s -H \"x-goog-api-key: ${key_env}\" \\")
+            print("      'https://generativelanguage.googleapis.com/v1beta/models' \\")
+            print("      | python3 -c \"import json,sys;[print(m['name']) for m in json.load(sys.stdin)['models']]\"")
+        if e.code == 400 and provider == "google":
+            print("\n  400 from Gemini often means the model needs different params,")
+            print("  or thinking/maxOutputTokens interaction. Read the body above.")
+        return 1
+    except Exception as e:  # noqa: BLE001
+        print(f"  {type(e).__name__}: {e}", file=sys.stderr)
+        print("\n  If this is a TLS/EOF error, outbound access is blocked here.")
+        print("  Run it from a machine with normal internet.")
+        return 1
+    print(f"  response: {out.strip()[:120]!r}")
+    print("  OK. Key works, endpoint reachable, model name accepted.")
+    return 0
+
 
 def emit_prompts() -> int:
     """Write the three prompt sets. Human or any harness can run them."""
@@ -187,7 +245,10 @@ def check(provider: str, model: str) -> int:
     print(f"provider:  {provider}")
     print(f"model:     {model}")
     print(f"key env:   {key_env} -> {'SET' if key else 'NOT SET'}")
-    print(f"endpoint:  {BASE_URL[provider] or '(needs --base-url)'}")
+    ep = BASE_URL[provider] or "(needs --base-url)"
+    if "{model}" in ep:
+        ep = ep.format(model=model)
+    print(f"endpoint:  {ep}")
     print(f"items:     {len(items)}")
     print(f"arms:      {', '.join(ARMS)}  ({3 * len(items)} calls)")
     total_chars = sum(len(build_prompt(i)) for i in items)
@@ -298,6 +359,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sleep", type=float, default=1.0, help="seconds between calls")
     ap.add_argument("--yes", action="store_true", help="confirm you want to spend calls")
     ap.add_argument("--check", action="store_true", help="show the plan, make no calls")
+    ap.add_argument("--probe", action="store_true", help="one tiny call to prove key+model work")
     ap.add_argument("--emit-prompts", action="store_true", help="write prompt sets, no network")
     args = ap.parse_args(argv)
 
@@ -307,6 +369,8 @@ def main(argv: list[str] | None = None) -> int:
         return emit_prompts()
     if args.check:
         return check(args.provider, model)
+    if args.probe:
+        return probe(args.provider, model, args.base_url)
     return run(args.provider, model, args.arms, args.base_url,
                args.timeout, args.sleep, args.yes)
 
