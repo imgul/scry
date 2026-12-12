@@ -233,6 +233,9 @@ for. Growing this skill means making it stricter, not larger.
   what was checked, not how good the field is.
 - **The sort key is a judgement, recorded.** Recording it makes it reviewable,
   not correct.
+- **This skill has not been scored.** The eval in `eval/` is written and unrun.
+  Do not describe Scry as measured, validated or benchmarked. It is a protocol
+  with a test set waiting for it.
 
 ## References
 
@@ -244,3 +247,4 @@ for. Growing this skill means making it stricter, not larger.
 | `references/open-ended.md` | Stage 3 or 8, landscape research, lanes and sorting |
 | `references/industry-adapters.md` | Stage 4, choosing corpora for a specific field |
 | `references/evidence-base.md` | When asked why a rule exists, or how strong it is |
+| `eval/README.md` | When asked whether Scry has been tested, or what it scores |

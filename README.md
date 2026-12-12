@@ -14,7 +14,7 @@ Every claim gets a status. No claim reaches you without one.
 [![agent skills](https://img.shields.io/badge/agent%20skills-spec%20compliant-6E7784?style=flat-square&labelColor=0B0D10)](#install)
 [![dependencies](https://img.shields.io/badge/dependencies-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
 [![network calls](https://img.shields.io/badge/network%20calls-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
-[![eval](https://img.shields.io/badge/eval-not%20yet%20published-C98A5F?style=flat-square&labelColor=0B0D10)](#honest-limitations)
+[![eval](https://img.shields.io/badge/eval-written%20%C2%B7%20unrun-C98A5F?style=flat-square&labelColor=0B0D10)](#honest-limitations)
 
 <br>
 
@@ -150,7 +150,7 @@ Read this before installing. It is the most useful section in the file.
 
 > **It does not eliminate hallucination.** It makes unsupported claims *visible*. A statused wrong claim is still wrong — it is merely honest about being unchecked. Any tool promising otherwise is selling you something.
 
-> **There is no published score yet.** The eval — 10 answerable, 10 should-abstain, 10 adversarial, measuring faithfulness per claim and citation precision/recall **separately, never averaged**, with abstention scored in its own right — is the next thing this project builds. Until that score exists, "improved" is an opinion, including ours.
+> **There is no published score yet.** The eval is written and unrun: [30 items](eval/items.json) — 10 answerable with sourced gold answers, 10 should-abstain, 10 adversarial — plus a [rubric](eval/RUBRIC.md) and a [scorer](eval/score.py). Faithfulness, citation precision and recall are measured **separately and never averaged**, and abstention is scored in its own right. Until a run exists, "improved" is an opinion, including ours.
 
 > **It roughly doubles the work.** Verification costs tokens and wall-clock over a naive prompt. You are buying the check. A tool that hides this gets uninstalled the first time the bill arrives.
 
@@ -228,6 +228,7 @@ references/
 scripts/
   └── new_evidence_register.py        dependency-free register scaffold + validator
 assets/                               banner, terminal panels, the two-register diagram
+eval/                                 30 items, rubric, scorer — no results yet
 ```
 
 <details>
@@ -278,7 +279,7 @@ Star counts are not a contribution and are not accepted.
 <div align="center">
 <sub>
 
-**[SKILL.md](SKILL.md)** · **[verification protocol](references/verification-protocol.md)** · **[evidence base](references/evidence-base.md)** · **[publishing](PUBLISHING.md)** · **[changelog](CHANGELOG.md)**
+**[SKILL.md](SKILL.md)** · **[verification protocol](references/verification-protocol.md)** · **[evidence base](references/evidence-base.md)** · **[eval](eval/README.md)** · **[publishing](PUBLISHING.md)** · **[changelog](CHANGELOG.md)**
 
 MIT · no dependencies · no network calls · no claims without a status
 
