@@ -284,10 +284,11 @@ that Scry is an expensive way to say "be careful", and that should be published.
 
 The next person who touches this directory should run it, not improve it.
 
-`run_eval.py` has never completed a successful call — no API key was available to
-the agent that wrote it, and outbound network was restricted to GitHub, npm and
-PyPI. Its success path is therefore **NOT VERIFIED**. The failure paths are tested;
-the happy path is not. Expect to fix something on the first real run.
+When this file was first written, `run_eval.py` had never completed a successful
+call — no API key was available to the agent that wrote it, and outbound network
+was restricted to GitHub, npm and PyPI. The failure paths were tested; the happy
+path was **NOT VERIFIED**. It has since run 90/90 calls on the first attempt (see
+below). Keep the note: it is the reason `--probe` and `--check` exist.
 
 
 ---
