@@ -18,7 +18,7 @@ Every claim gets a status. No claim reaches you without one.
 [![install scripts](https://img.shields.io/badge/install%20scripts-none-6E7784?style=flat-square&labelColor=0B0D10)](#what-it-refuses-to-do)
 [![CI](https://img.shields.io/github/actions/workflow/status/imgul/scry/ci.yml?style=flat-square&labelColor=0B0D10&color=6E7784&label=ci)](https://github.com/imgul/scry/actions)
 [![stars](https://img.shields.io/github/stars/imgul/scry?style=flat-square&labelColor=0B0D10&color=6E7784)](https://github.com/imgul/scry/stargazers)
-[![eval](https://img.shields.io/badge/eval-written%20%C2%B7%20unrun-C98A5F?style=flat-square&labelColor=0B0D10)](#honest-limitations)
+[![eval](https://img.shields.io/badge/eval-run%20%C2%B7%20unscored-C98A5F?style=flat-square&labelColor=0B0D10)](#honest-limitations)
 
 <br>
 
@@ -155,7 +155,7 @@ Read this before installing. It is the most useful section in the file.
 
 > **It does not eliminate hallucination.** It makes unsupported claims *visible*. A statused wrong claim is still wrong — it is merely honest about being unchecked. Any tool promising otherwise is selling you something.
 
-> **There is no published score yet.** The eval is written and unrun: [30 items](eval/items.json) — 10 answerable with sourced gold answers, 10 should-abstain, 10 adversarial — plus a [rubric](eval/RUBRIC.md) and a [scorer](eval/score.py). Faithfulness, citation precision and recall are measured **separately and never averaged**, and abstention is scored in its own right. Until a run exists, "improved" is an opinion, including ours.
+> **There is no published score.** The eval has been **run** — [30 items](eval/items.json) × 3 arms, 90 calls against `gemini-3.8-flash`, zero failures, 2026-12-12 — but not **scored**: six of thirty items were read by one annotator, and that annotator wrote this skill. Faithfulness, citation precision and recall are measured **separately and never averaged**, and abstention is scored in its own right. Until independent scorers exist, "improved" is an opinion, including ours. The first-run notes are in [`eval/FIRST-RUN.md`](eval/FIRST-RUN.md).
 
 > **It roughly doubles the work.** Verification costs tokens and wall-clock over a naive prompt. You are buying the check. A tool that hides this gets uninstalled the first time the bill arrives.
 

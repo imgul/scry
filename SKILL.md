@@ -247,9 +247,10 @@ for. Growing this skill means making it stricter, not larger.
   what was checked, not how good the field is.
 - **The sort key is a judgement, recorded.** Recording it makes it reviewable,
   not correct.
-- **This skill has not been scored.** The eval in `eval/` is written and unrun.
-  Do not describe Scry as measured, validated or benchmarked. It is a protocol
-  with a test set waiting for it.
+- **This skill has not been scored.** The eval in `eval/` has been **run**
+  (90 calls, one model, 2026-12-12) but not **scored** — six of thirty items have
+  been read by one annotator, and that annotator built this skill. Do not describe
+  Scry as measured, validated or benchmarked. It is a protocol with a first run.
 
 ## References
 
