@@ -14,5 +14,10 @@ Initial scaffold.
 - Fifteen industry adapters
 - Evidence base labelling every rule SOURCED or CRAFT, with named open tasks
 
+Repo description updated 2026-12-12: `synthesis with explicit confidence` replaced
+by `output sorted by evidence strength`; `open-ended` added. 342/350 characters,
+measured. An earlier proposed edit at 371 characters exceeded the field limit and
+was rejected before publication.
+
 Not yet included, and deliberately so: a published eval score.
 Until that exists, every claim of improvement is an opinion.

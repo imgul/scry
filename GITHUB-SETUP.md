@@ -60,20 +60,43 @@ The two keyword terms sit at characters 13 and 37. Both survive truncation in
 search results. **Do not reorder the opening.** Any edit that moves a keyword past
 character 120 trades discoverability for prose.
 
-### Proposed v0.2.0 description — requires owner approval
+### v0.2.0 description — applied 2026-12-12
 
-The open-ended register is now a real capability, and it is not in the description.
-One minimal edit, keyword added, everything else preserved:
+The open-ended register is now a real capability, and it was not in the description.
+The change is one phrase: `synthesis with explicit confidence` →
+`output sorted by evidence strength`. Everything else is preserved.
 
 > Claim-level source verification and open-ended deep research for AI agents. A
 > gated research pipeline — scope, source plan, claim-level evidence register,
-> output sorted by evidence strength against a pre-registered key — so every claim
-> is traced to a source, quoted, dated and audited. Refuses to present unverified
-> claims as fact. Claude Code, Codex, Cursor, Gemini CLI.
+> output sorted by evidence strength — so every claim is traced to a source,
+> quoted, dated and audited. Refuses to present unverified claims as fact. Claude
+> Code, Codex, Cursor, Gemini CLI.
 
-**~345 characters.** Adds `open-ended` and `sorted by evidence strength`.
-**Not applied.** The description is a locked decision; this is a proposal, and
-should be checked for length and keyword position before use.
+**342 / 350 characters** — measured, not estimated.
+
+| Check | Result |
+|---|---|
+| Length within field limit | CONFIRMED — 342 of 350 |
+| `source verification` position | char **13**, ends 31 — survives truncation |
+| `open-ended` position | char **37**, ends 46 — survives truncation |
+| `deep research` position | char **48**, ends 60 — survives truncation |
+| First 120 characters unchanged in substance from v0.1.0 | CONFIRMED |
+
+**Correction to the record.** An earlier draft of this section proposed a
+description containing `output sorted by evidence strength against a pre-registered
+key` and stated it was "~345 characters". It was **371 characters — 21 over the
+field limit**, and the length had been estimated rather than counted. The phrase
+`against a pre-registered key` was dropped to fit. This is exactly the failure
+`references/verification-protocol.md` describes: a number that looked right and was
+never measured. The count above was computed before publication, not after.
+
+**Revert string** (the v0.1.0 description, 335 chars, if the 342 needs to be undone):
+
+> Claim-level source verification and deep research for AI agents. A gated research
+> pipeline — scope, source plan, claim-level evidence register, synthesis with
+> explicit confidence — so every claim is traced to a source, quoted, dated and
+> audited. Refuses to present unverified claims as fact. Claude Code, Codex, Cursor,
+> Gemini CLI.
 
 ---
 
