@@ -1,0 +1,93 @@
+name: Wrong claim
+description: A documented case where a source did not say what a claim said it said.
+title: "[wrong-claim] "
+labels: ["wrong-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most useful contribution to this repo is a **real** case where a citation
+        resolved and did not support the claim. These become worked examples in
+        `references/verification-protocol.md` and test items in the eval set.
+
+        Please do not include anything confidential. Public documents only.
+
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim as stated
+      description: Exactly as it appeared, with no cleanup. The wording matters.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: cited
+    attributes:
+      label: What was cited
+      description: Publisher, title, date, and the locator (page, section, table).
+    validations:
+      required: true
+
+  - type: textarea
+    id: actually
+    attributes:
+      label: What the source actually says
+      description: A verbatim quote of the passage, with its polarity intact.
+      render: text
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Which failure shape is this?
+      description: From the twelve in `references/verification-protocol.md`. Pick the closest.
+      options:
+        - "1 — superseded version"
+        - "2 — near-duplicate document"
+        - "3 — abstract overstates the paper"
+        - "4 — press release overstates the paper"
+        - "5 — caption or table note contradicts the body"
+        - "6 — unit shift (nominal/real, per-capita, year basis)"
+        - "7 — proxy substitution (revenue for profit, downloads for users)"
+        - "8 — aggregator echo (many reports, one origin)"
+        - "9 — retracted or non-independent source"
+        - "10 — mined quote (context reverses polarity)"
+        - "11 — moved page (content changed behind the URL)"
+        - "12 — self-referential loop (A cites B cites A)"
+        - "Not one of the twelve — new shape"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: check
+    attributes:
+      label: Which of Scry's four checks would have caught it?
+      description: Locate, Read, Weigh, Corroborate. See the verification protocol.
+      options:
+        - "Check 1 — Locate"
+        - "Check 2 — Read"
+        - "Check 3 — Weigh"
+        - "Check 4 — Corroborate"
+        - "More than one"
+        - "None — the protocol has a gap"
+    validations:
+      required: true
+
+  - type: input
+    id: public
+    attributes:
+      label: Public link to the source
+      description: If it is public. Leave blank if paywalled — say so instead.
+      placeholder: https://
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is a real, documented case, not a constructed illustration.
+          required: true
+        - label: I have not included confidential or personal information.
+          required: true
