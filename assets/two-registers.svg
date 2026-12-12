@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460" role="img" aria-label="Scry's two registers: a sorted spine of what the evidence supports, and an unsorted map of the landscape.">
+  <defs>
+    <style>
+      .mono { font-family: "DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .lbl  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .t    { fill: #C8D0DA; }
+      .dim  { fill: #6E7784; }
+      .faint{ fill: #4A525E; }
+      .h    { fill: #F2F5F8; }
+      .confirmed   { fill: #80BE8A; }
+      .limited     { fill: #DAB26C; }
+      .conflicted  { fill: #A892CD; }
+      .inference   { fill: #80A2D2; }
+      .unverified  { fill: #6E7784; }
+      .rejected    { fill: #DC6E6E; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="460" fill="#0B0D10"/>
+  <rect x="0.5" y="0.5" width="999" height="459" fill="none" stroke="#262C35"/>
+
+  <text x="36" y="46" class="mono h" font-size="15" font-weight="bold">two registers, one discipline</text>
+  <text x="36" y="70" class="mono faint" font-size="12">the statuses never change. only what gets sorted.</text>
+
+  <!-- LEFT: spine -->
+  <text x="36" y="112" class="mono dim" font-size="11" letter-spacing="1.4">A — THE SPINE</text>
+  <text x="36" y="132" class="mono faint" font-size="11">what the evidence supports · SORTED</text>
+
+  <g class="mono" font-size="12.5">
+    <rect x="36" y="148" width="416" height="34" fill="#101418" stroke="#262C35"/>
+    <text x="50" y="170" class="confirmed">1</text>
+    <text x="70" y="170" class="t">capacity doubled 2023→2024</text>
+    <text x="386" y="170" class="confirmed" font-size="10.5">confirmed</text>
+
+    <rect x="36" y="186" width="416" height="34" fill="#101418" stroke="#262C35"/>
+    <text x="50" y="208" class="limited">2</text>
+    <text x="70" y="208" class="t">leads new capacity additions</text>
+    <text x="386" y="208" class="limited" font-size="10.5">limited</text>
+
+    <rect x="36" y="224" width="416" height="34" fill="#101418" stroke="#262C35"/>
+    <text x="50" y="246" class="conflicted">3</text>
+    <text x="70" y="246" class="t">lithium drove the cost rise</text>
+    <text x="386" y="246" class="conflicted" font-size="10.5">conflicted</text>
+
+    <rect x="36" y="262" width="416" height="34" fill="#101418" stroke="#262C35" stroke-dasharray="3 3"/>
+    <text x="50" y="284" class="unverified">4</text>
+    <text x="70" y="284" class="dim">costs fell 89% since 2010</text>
+    <text x="376" y="284" class="unverified" font-size="10.5">not verified</text>
+  </g>
+
+  <text x="36" y="318" class="mono faint" font-size="10.5">1  independence count</text>
+  <text x="36" y="334" class="mono faint" font-size="10.5">2  strongest source tier</text>
+  <text x="36" y="350" class="mono faint" font-size="10.5">3  recency, where it matters</text>
+  <text x="36" y="366" class="mono faint" font-size="10.5">4  decision-relevance</text>
+  <text x="252" y="318" class="mono rejected" font-size="10.5">locked at stage 4</text>
+  <text x="252" y="334" class="mono faint" font-size="10.5">before a source is read</text>
+
+  <rect x="36" y="384" width="416" height="42" fill="#0E1216" stroke="#1E242B"/>
+  <text x="50" y="402" class="mono faint" font-size="10.5">the interesting claim does not rise here</text>
+  <text x="50" y="417" class="mono faint" font-size="10.5">because it is interesting. it goes right.</text>
+
+  <!-- divider -->
+  <line x1="488" y1="96" x2="488" y2="426" stroke="#1E242B"/>
+  <text x="500" y="255" class="mono faint" font-size="10" transform="rotate(90 500 255)">NOT THE SAME JOB</text>
+
+  <!-- RIGHT: map -->
+  <text x="540" y="112" class="mono dim" font-size="11" letter-spacing="1.4">B — THE MAP</text>
+  <text x="540" y="132" class="mono faint" font-size="11">the landscape · DELIBERATELY NOT SORTED</text>
+
+  <g class="mono" font-size="12">
+    <circle cx="556" cy="168" r="3.5" class="confirmed"/>
+    <text x="572" y="172" class="t">4-hour systems dominate deployments</text>
+    <text x="890" y="172" class="confirmed" font-size="10">confirmed</text>
+
+    <circle cx="556" cy="196" r="3.5" class="limited"/>
+    <text x="572" y="200" class="t">second-life EV packs entering supply</text>
+    <text x="890" y="200" class="limited" font-size="10">limited</text>
+
+    <circle cx="556" cy="224" r="3.5" class="unverified"/>
+    <text x="572" y="228" class="dim">one analyst expects 3x by 2027</text>
+    <text x="866" y="228" class="unverified" font-size="10">not verified</text>
+
+    <circle cx="556" cy="252" r="3.5" class="unverified"/>
+    <text x="572" y="256" class="dim">fire risk per MWh trending down</text>
+    <text x="866" y="256" class="unverified" font-size="10">not verified</text>
+
+    <circle cx="556" cy="280" r="3.5" class="inference"/>
+    <text x="572" y="284" class="t">duration is the real bottleneck</text>
+    <text x="880" y="284" class="inference" font-size="10">inference</text>
+
+    <circle cx="556" cy="308" r="3.5" class="rejected"/>
+    <text x="572" y="312" class="dim">"already cheaper than peakers"</text>
+    <text x="890" y="312" class="rejected" font-size="10">rejected</text>
+  </g>
+
+  <rect x="540" y="342" width="424" height="84" fill="#0E1216" stroke="#1E242B"/>
+  <text x="554" y="362" class="mono faint" font-size="10.5">a landscape has no "most supported" end.</text>
+  <text x="554" y="378" class="mono faint" font-size="10.5">sort it by evidence and you bury the signal</text>
+  <text x="554" y="394" class="mono faint" font-size="10.5">that made it worth mapping.</text>
+  <text x="554" y="414" class="mono dim" font-size="10.5">every claim still carries a status.</text>
+
+  <text x="36" y="446" class="mono faint" font-size="9.5">sources illustrative — constructed to show the shape of the output, not a real brief</text>
+</svg>

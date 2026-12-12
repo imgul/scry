@@ -138,42 +138,39 @@ the name was chosen, which is why the sharpening family is closed.
 
 ---
 
-## 5. Open defect: the root `SKILL.md` and the folder-name rule
+## 5. Resolved: the root `SKILL.md` and the folder-name rule
 
-**Status: NOT VERIFIED. This is a real risk, not a style question.**
+**Status: RESOLVED — tested against the real CLI on 2026-12-12.**
 
-The Agent Skills specification requires frontmatter `name` to match the **parent
-directory name** — 1 to 64 characters, lowercase letters, digits and hyphens, no
-leading, trailing or doubled hyphens. `npx skills add` writes one canonical copy to
-`.agents/skills/<name>/` and symlinks it into agent folders.
+The Agent Skills specification requires frontmatter `name` to match the parent
+directory name. A `SKILL.md` at a repository root has no such directory, so this
+was flagged as a possible install defect.
 
-A `SKILL.md` at a repository root therefore has no directory whose name matches
-`scry`. Two possibilities:
+**It is not a defect.** The CLI derives the installed folder from the frontmatter
+`name`, not from the repo. Tested from a scratch directory:
 
-1. The CLI derives the folder from the frontmatter `name` and the mismatch does not
-   arise. **Install works, no change needed.**
-2. The CLI derives the folder from the repo, or validates folder-against-name, and
-   fails or produces an invalid skill. **Install breaks.**
+```
+$ npx skills add imgul/scry --list
+◇  Repository cloned
+◇  Found 1 skill
+│    scry
 
-**Which one it is has not been tested.** The decision on record is to keep the root
-layout (it is what `npx skills add owner/repo` expects and what the project shape
-requires), run the install against the real repo, and fix only what is observed.
-
-**Test to run:**
-
-```bash
-# in a scratch directory, not the repo
-mkdir -p /tmp/skilltest && cd /tmp/skilltest
-npx skills add imgul/scry -y
-ls -la .agents/skills/        # what folder name did it create?
-cat .agents/skills/*/SKILL.md | head -5   # does name: match the folder?
-npx skills-ref validate .agents/skills/scry 2>/dev/null || true
+$ npx skills add imgul/scry -a claude-code -y
+◇  Installed 1 skill
+│  ✓ scry (copied)  →  .claude/skills/scry
 ```
 
-Record the result here with a date. If it fails, the fix is a `skills/scry/`
-directory — which is a shape change and needs approval, not a unilateral fix.
+| Check | Result |
+|---|---|
+| Folder created | `.claude/skills/scry` |
+| Frontmatter `name` | `scry` |
+| Match | **yes** |
+| `references/` copied | all six |
+| `skills-lock.json` | v2, pinned to commit `4ca5258` |
+| CLI version requirement | Node **22.20+** |
 
----
+**No restructure needed.** The root layout stays, as decided. Full commands and
+publishing notes are in `PUBLISHING.md`.
 
 ## 6. What must not go in the README until it is true
 
