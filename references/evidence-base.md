@@ -43,6 +43,13 @@ improves outcomes; there is an argument, which is that a claim without a status
 cannot be distinguished from a checked claim by the reader, and the reader's
 belief is the thing at stake.
 
+**Found broken in the first eval run (2026-12-12).** The skill produced a
+`confirmed` row citing "SEC EDGAR, retrieved March 2025" from an agent with no
+browser and no clock. The protocol required a quote and gave no way to say "I have
+no tools", so the quote was invented. `SKILL.md` Stage 5 now has an explicit
+no-tools gate. This is the first defect the eval found in the skill rather than in
+a model — see `eval/FIRST-RUN.md`.
+
 **What would test it:** an A/B on reader error rate — do readers of statused output
 make fewer incorrect decisions than readers of unstatused output? Not run. Until
 it is, R1 is a hypothesis with a good argument and no evidence.
