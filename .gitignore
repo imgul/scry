@@ -21,3 +21,6 @@ skills-lock.json
 
 # npm pack output
 *.tgz
+
+# eval run outputs — raw model responses are not source
+eval/runs/

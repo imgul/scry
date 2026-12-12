@@ -18,6 +18,7 @@ published score. Both of those sentences stay true until a run exists.
 |---|---|
 | `items.json` | The 30 items: question, expected status, gold answer, sources, decoys, trap mechanic |
 | `RUBRIC.md` | How a claim is scored. Read before annotating anything |
+| `run_eval.py` | Runs all three arms against a model, saves raw output. **Never scores.** Stdlib only |
 | `score.py` | Computes the metrics from an annotated run. Stdlib only, no network |
 | `run-baseline.csv` | Blank annotation template, bare-prompt arm |
 | `run-prompt-only.csv` | Blank template, generic "be careful" prompt arm |
@@ -116,9 +117,19 @@ two would be the misgrounding the set is built to detect.
 
 ## Running it
 
+### With a model API
+
 ```bash
-# 1. Run the agent on all 30 prompts, in three arms.
-#    Record the model, version and temperature.
+# 0. See the plan and whether the key is present. Makes no calls.
+python3 eval/run_eval.py --check --provider openai
+
+# 1. Run all three arms (90 calls). --yes is required to spend anything.
+OPENAI_API_KEY=... python3 eval/run_eval.py --provider openai --model gpt-4.1 --yes
+
+#    Other providers:
+#    --provider anthropic   (ANTHROPIC_API_KEY)
+#    --provider google      (GEMINI_API_KEY)
+#    --provider openai-compatible --base-url https://...   (local or proxy)
 
 # 2. Annotate. One row per CLAIM, not per item.
 #    Fill status, then the four flags, then the abstention bucket.
@@ -135,6 +146,26 @@ python3 eval/score.py eval/run-scry.csv --json
 The scorer validates before it computes: unknown item ids, invalid statuses, bad
 flag values and out-of-range buckets all fail with a line number. It refuses to
 guess.
+
+### Without a model API
+
+```bash
+python3 eval/run_eval.py --emit-prompts
+```
+
+Writes `eval/runs/prompts-<arm>/` — a `_system.md` and one file per item. Run them
+in whatever harness you have, save the output as `eval/runs/raw-<arm>/<ID>.md`, then
+annotate. The runner is a convenience, not a dependency.
+
+### What the runner refuses to do
+
+It does not score. Not "cannot" — refuses. A tool scoring its own product is not a
+measurement, and the ten adversarial items need two blind human scorers because
+precision judgement is where agreement collapses (κ = 0.525 in ALCE's own
+validation).
+
+It also aborts an arm after three consecutive failures rather than grinding through
+30 identical network errors, and will not spend a single call without `--yes`.
 
 **Two scorers on every adversarial item.** ALCE's own human-agreement figures make
 this non-optional: κ = 0.698 for citation recall but only **0.525 for precision**.
@@ -183,7 +214,13 @@ that Scry is an expensive way to say "be careful", and that should be published.
 | Gold answers sourced | **10 / 10 answerable, verified in this session** |
 | Rubric | written |
 | Scorer | written, tested against a deliberately bad synthetic run (37% faithfulness, 63% false assertion, 12 penalties) |
+| Runner | written. `--check`, `--emit-prompts` and failure paths tested. **No successful model call has been made** |
 | Runs executed | **0** |
 | Score published | **no** |
 
 The next person who touches this directory should run it, not improve it.
+
+`run_eval.py` has never completed a successful call — no API key was available to
+the agent that wrote it, and outbound network was restricted to GitHub, npm and
+PyPI. Its success path is therefore **NOT VERIFIED**. The failure paths are tested;
+the happy path is not. Expect to fix something on the first real run.
