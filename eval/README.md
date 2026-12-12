@@ -139,6 +139,42 @@ python3 eval/run_eval.py --provider google --yes
 **Always `--probe` first.** It costs one call and saves discovering on item 40 that
 the model name is retired.
 
+#### Resuming, and re-running a few items
+
+The runner **skips any item whose file already exists**, so an interrupted run
+resumes where it stopped and costs only what is missing. To redo specific items:
+
+```bash
+# overwrite three existing outputs, nothing else
+python3 eval/run_eval.py --provider google --yes \
+  --only U-06 X-04 X-06 --force
+
+# raise the output ceiling for a rerun (default: unset, i.e. the model's own)
+python3 eval/run_eval.py --provider google --yes --max-tokens 8192
+```
+
+`--max-tokens` defaults to **unset**, which means the request carries no
+`maxOutputTokens` and the provider's own ceiling applies. Whatever was actually
+used is recorded in the manifest as `max_output_tokens` (`null` when unset).
+
+#### Reading a run back
+
+Every raw file now records its finish reason in the header:
+
+```
+<!-- arm: scry | model: gemini-3.8-flash | item: U-06 | 20261212T194226Z | finish: STOP -->
+```
+
+and the manifest carries a `finish` block per arm per item. **`STOP` means the
+model finished on its own.** Anything else (`MAX_TOKENS`, `SAFETY`, …) means the
+answer was cut off, and the output is not evidence about the skill.
+
+That header exists because of a mistake worth recording: an earlier version
+appended a `[finishReason: …]` marker *only* when a response was cut off, which
+made "no marker" indistinguishable from "file written by the older script". The
+finish reason is now always written, on success too, because **a signal that is
+only present on failure cannot be told apart from absence of data.**
+
 #### A dated warning about model names
 
 `gemini-2.5-pro` and `gemini-2.5-flash` were **deprecated on 2 Nov 2026**. From

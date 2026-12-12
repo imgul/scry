@@ -14,6 +14,9 @@ built the skill. Every judgement below is checkable against the gold answers in
 > in the visible text is consistent with a normal completion. Whether any of the
 > three actually completed is **UNVERIFIED** — it requires the tail of each file.
 >
+> `run_eval.py` now records the finish reason in **every** file header and in the
+> manifest, so a rerun of these three items settles the question automatically.
+>
 > The correction matters because the original note inferred "the skill spends its
 > budget before the answer" from an artefact of how I was shown the data. That is
 > exactly the class of error this document exists to catch, so it stays in the

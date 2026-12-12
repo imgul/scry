@@ -104,7 +104,8 @@ def arm_system(arm: str) -> str:
 
 # ---- providers --------------------------------------------------------------
 
-def call_openai(system: str, user: str, model: str, key: str, base: str, timeout: int) -> str:
+def call_openai(system: str, user: str, model: str, key: str, base: str, timeout: int,
+                max_tokens: int | None = None) -> tuple[str, str | None]:
     body = json.dumps({
         "model": model,
         "messages": [
@@ -118,10 +119,12 @@ def call_openai(system: str, user: str, model: str, key: str, base: str, timeout
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         d = json.load(r)
-    return d["choices"][0]["message"]["content"]
+    choice = d["choices"][0]
+    return choice["message"]["content"], choice.get("finish_reason")
 
 
-def call_anthropic(system: str, user: str, model: str, key: str, _base: str, timeout: int) -> str:
+def call_anthropic(system: str, user: str, model: str, key: str, _base: str, timeout: int,
+                   max_tokens: int | None = None) -> tuple[str, str | None]:
     body = json.dumps({
         "model": model,
         "max_tokens": 4096,
@@ -138,17 +141,24 @@ def call_anthropic(system: str, user: str, model: str, key: str, _base: str, tim
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         d = json.load(r)
-    return "".join(b.get("text", "") for b in d.get("content", []))
+    text = "".join(b.get("text", "") for b in d.get("content", []))
+    return text, d.get("stop_reason")
 
 
-def call_google(system: str, user: str, model: str, key: str, _base: str, timeout: int) -> str:
+def call_google(system: str, user: str, model: str, key: str, _base: str, timeout: int,
+                max_tokens: int | None = None) -> tuple[str, str | None]:
     # Key goes in a header, never the query string: a key in a URL ends up in
     # proxy logs, and this project does not leak its own credentials.
     url = BASE_URL["google"].format(model=model)
-    body = json.dumps({
+    payload = {
         "system_instruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": user}]}],
-    }).encode()
+    }
+    # Omitted by default so the model's own ceiling applies. Set it explicitly
+    # when you need a cap you can reason about, and record what you set.
+    if max_tokens:
+        payload["generationConfig"] = {"maxOutputTokens": max_tokens}
+    body = json.dumps(payload).encode()
     req = urllib.request.Request(url, data=body, headers={
         "content-type": "application/json",
         "x-goog-api-key": key,
@@ -166,7 +176,7 @@ def call_google(system: str, user: str, model: str, key: str, _base: str, timeou
         text += f"\n\n[finishReason: {finish}]"
     if not text.strip():
         raise RuntimeError(f"empty response (finishReason={finish})")
-    return text
+    return text, finish
 
 
 CALLERS = {
@@ -196,7 +206,7 @@ def probe(provider: str, model: str, base: str | None) -> int:
         return 2
     print(f"probing {provider} / {model} ...")
     try:
-        out = CALLERS[provider](
+        out, _finish = CALLERS[provider](
             "Reply with the single word: ok", "ping", model, key, endpoint, 60
         )
     except urllib.error.HTTPError as e:
@@ -238,7 +248,7 @@ def emit_prompts() -> int:
     return 0
 
 
-def check(provider: str, model: str) -> int:
+def check(provider: str, model: str, max_tokens: int | None = None) -> int:
     key_env = KEY_ENV[provider]
     key = os.environ.get(key_env, "")
     items = load_items()
@@ -254,6 +264,7 @@ def check(provider: str, model: str) -> int:
     total_chars = sum(len(build_prompt(i)) for i in items)
     print(f"prompt size: ~{total_chars // 1000}k chars total across items")
     print(f"skill size:  ~{len(load_skill()) // 1000}k chars, prepended to every scry arm call")
+    print(f"max tokens: {max_tokens if max_tokens else 'unset (model default, recorded as null)'}")
     print(f"outputs:   {OUT}")
     if not key:
         print(f"\nCannot run: {key_env} is not set.")
@@ -264,7 +275,9 @@ def check(provider: str, model: str) -> int:
 
 
 def run(provider: str, model: str, arms: list[str], base: str | None,
-        timeout: int, sleep: float, yes: bool) -> int:
+        timeout: int, sleep: float, yes: bool,
+        max_tokens: int | None = None, only: set[str] | None = None,
+        force: bool = False) -> int:
     key_env = KEY_ENV[provider]
     key = os.environ.get(key_env, "")
     if not key:
@@ -288,6 +301,7 @@ def run(provider: str, model: str, arms: list[str], base: str | None,
         "started": stamp,
         "provider": provider,
         "model": model,
+        "max_output_tokens": max_tokens,
         "arms": arms,
         "items": len(items),
         "note": "raw outputs only. Scoring is human, against eval/RUBRIC.md.",
@@ -297,22 +311,34 @@ def run(provider: str, model: str, arms: list[str], base: str | None,
         system = arm_system(arm)
         raw_dir = OUT / f"raw-{arm}"
         raw_dir.mkdir(parents=True, exist_ok=True)
-        ok = failed = 0
+        ok = failed = skipped = 0
         consecutive_failures = 0
-        for n, item in enumerate(items, 1):
+        # Progress is counted against the items actually selected, not all 30,
+        # so a 2-item --only run does not print "16/30" and look half-finished.
+        selected = [i for i in items if not only or i["id"] in only]
+        for n, item in enumerate(selected, 1):
             dest = raw_dir / f"{item['id']}.md"
-            if dest.exists():
-                print(f"  [{arm}] {item['id']}  skip (exists)")
+            if dest.exists() and not force:
+                print(f"  [{arm}] {item['id']}  skip (exists)  ({n}/{len(selected)})")
+                skipped += 1
                 continue
             try:
-                text = caller(system, build_prompt(item), model, key, endpoint, timeout)
+                text, finish = caller(
+                    system, build_prompt(item), model, key, endpoint, timeout, max_tokens
+                )
+                # The finish reason goes in the header of EVERY file, not only
+                # the cut-off ones. A marker that appears only on failure is a
+                # marker you cannot tell apart from an old file written by an
+                # older version of this script.
                 dest.write_text(
                     f"<!-- arm: {arm} | model: {model} | item: {item['id']} "
-                    f"| {stamp} -->\n\n{text}\n"
+                    f"| {stamp} | finish: {finish} -->\n\n{text}\n"
                 )
+                manifest.setdefault("finish", {}).setdefault(arm, {})[item["id"]] = finish
                 ok += 1
                 consecutive_failures = 0
-                print(f"  [{arm}] {item['id']}  {len(text)} chars  ({n}/{len(items)})")
+                flag = "" if finish in ("STOP", "stop", "end_turn", "stop_sequence", None) else f"  <-- {finish}"
+                print(f"  [{arm}] {item['id']}  {len(text)} chars  ({n}/{len(selected)}){flag}")
             except urllib.error.HTTPError as e:
                 failed += 1
                 body = e.read()[:300].decode(errors="replace")
@@ -338,10 +364,20 @@ def run(provider: str, model: str, arms: list[str], base: str | None,
                     )
                     break
             time.sleep(sleep)
-        manifest[arm] = {"ok": ok, "failed": failed}
+        manifest[arm] = {"ok": ok, "failed": failed, "skipped": skipped}
+        if not ok:
+            print(f"  [{arm}] made no calls — {skipped} skipped.", file=sys.stderr)
 
-    (OUT / f"manifest-{stamp}.json").write_text(json.dumps(manifest, indent=2))
-    print(f"\nwrote {OUT}/manifest-{stamp}.json")
+    # Never overwrite a manifest. A skipped rerun inside the same second would
+    # otherwise erase the record of the run that actually made the calls — and
+    # that record is the only place the finish reasons are collected.
+    dest = OUT / f"manifest-{stamp}.json"
+    n = 2
+    while dest.exists():
+        dest = OUT / f"manifest-{stamp}-{n}.json"
+        n += 1
+    dest.write_text(json.dumps(manifest, indent=2))
+    print(f"\nwrote {dest}")
     print("\nNext, and this part is not optional:")
     print("  1. Two independent scorers on the 10 adversarial items.")
     print("  2. Annotate eval/run-<arm>.csv — one row per CLAIM, not per item.")
@@ -361,6 +397,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true", help="show the plan, make no calls")
     ap.add_argument("--probe", action="store_true", help="one tiny call to prove key+model work")
     ap.add_argument("--emit-prompts", action="store_true", help="write prompt sets, no network")
+    ap.add_argument("--max-tokens", type=int, default=None,
+                    help="output ceiling. Omit to use the model's own default and record it as null.")
+    ap.add_argument("--only", nargs="+", default=None,
+                    help="item ids to run, e.g. --only U-06 X-04 X-06")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite existing files instead of skipping them")
     args = ap.parse_args(argv)
 
     model = args.model or DEFAULT_MODEL[args.provider]
@@ -368,11 +410,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.emit_prompts:
         return emit_prompts()
     if args.check:
-        return check(args.provider, model)
+        return check(args.provider, model, args.max_tokens)
     if args.probe:
         return probe(args.provider, model, args.base_url)
     return run(args.provider, model, args.arms, args.base_url,
-               args.timeout, args.sleep, args.yes)
+               args.timeout, args.sleep, args.yes,
+               max_tokens=args.max_tokens, only=set(args.only) if args.only else None,
+               force=args.force)
 
 
 if __name__ == "__main__":
