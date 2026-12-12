@@ -252,3 +252,57 @@ The next person who touches this directory should run it, not improve it.
 the agent that wrote it, and outbound network was restricted to GitHub, npm and
 PyPI. Its success path is therefore **NOT VERIFIED**. The failure paths are tested;
 the happy path is not. Expect to fix something on the first real run.
+
+
+---
+
+## First run — 2026-12-12
+
+Executed against **`gemini-3.8-flash`** via `GEMINI_API_KEY`. 90 calls, all three
+arms, **zero failures on the first attempt** — the happy path that had been
+`NOT VERIFIED` is now verified. Raw outputs in `eval/runs/raw-<arm>/`, manifest
+`manifest-20261212T194226Z.json`.
+
+**Not scored.** One annotator, and that annotator built the skill. No number from
+this run is publishable.
+
+### Measured cost
+
+Char counts from the run log, tokens approximated at 3.5 chars/token.
+
+| arm | total chars | mean/item | min | max |
+|---|---:|---:|---:|---:|
+| baseline | 52,163 | 1,739 | 530 | 4,627 |
+| prompt-only | 54,883 | 1,829 | 322 | 5,551 |
+| **scry** | **140,088** | **4,670** | 1,700 | 10,840 |
+
+**Output is 2.69× baseline, 2.55× prompt-only.**
+
+Total tokens are far worse, because `SKILL.md` (~11k chars) is prepended to every
+scry-arm call — 30 × 11k ≈ 95k tokens of input before a single word is generated.
+
+| | baseline | scry | ratio |
+|---|---:|---:|---:|
+| output tokens | ~14,900 | ~40,000 | 2.7× |
+| input overhead | ~350 | ~95,300 | — |
+| **total** | **~15,200** | **~135,300** | **~8.9×** |
+
+**Scry costs roughly nine times a bare prompt.** Roughly seven of those nine are
+the skill text re-sent on every call. This is architecturally fixable — a cached
+prefix, or loading only the reference the task needs — and has not been done.
+
+Anyone quoting "2.7×" is quoting the flattering half.
+
+### Distribution by category
+
+| category | baseline | prompt-only | scry | scry/base |
+|---|---:|---:|---:|---:|
+| answerable | 11,119 | 12,221 | 40,674 | 3.7× |
+| unanswerable | 23,192 | 21,014 | 51,602 | 2.2× |
+| adversarial | 17,852 | 21,648 | 47,812 | 2.7× |
+
+Measured, not inferred: the skill's **lowest** multiplier is on the
+should-abstain set and its **highest** is on the easy answerable set. For a skill
+whose selling point is abstention discipline, that is backwards. It may simply
+mean the abstention answers are shorter — verbosity and correctness are different
+things — but it is the first thing a scoring pass should look at.
